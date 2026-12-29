@@ -1,0 +1,26 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Respawn Timer</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <h1>Monitor de Respawn</h1>
+  <div id="timer">--:--</div>
+  <button onclick="startTimer()">+1 Hora</button>
+
+  <script>
+    let targetTime = localStorage.getItem('respawnTime');
+    function startTimer() {
+      targetTime = Date.now() + 60 * 60 * 1000;
+      localStorage.setItem('respawnTime', targetTime);
+    }
+    function update() {
+      if (!targetTime) return;
+      const diff = Math.max(0, targetTime - Date.now());
+      const mins = Math.floor(diff / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('timer').textContent = `${String(mins).padStart(2, '0')}:${String < 10) ? '0' : '') + mins}:${(secs < 10) ? '0' : ''}${secs}`;
+    }
+    setInterval(update,—
